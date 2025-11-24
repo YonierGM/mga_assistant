@@ -1,0 +1,24 @@
+version: '3.8'
+services:
+  backend:
+    build: ./backend
+    ports:
+      - '8000:8000'
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - MGA_PDF_PATH=/data/Documento_conceptual_2023.pdf
+      - RAG_VECTORSTORE_PATH=/data/vectorstore
+    volumes:
+      - ./backend:/app
+      - /mnt/data/Documento_conceptual_2023.pdf:/data/Documento_conceptual_2023.pdf:ro
+      - ./data:/data
+
+  frontend:
+    build: ./frontend
+    ports:
+      - '5173:5173'
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8000
+    volumes:
+      - ./frontend:/app

@@ -1,0 +1,8 @@
+body { font-family: Inter, Roboto, Arial, sans-serif; margin:0; padding:0; }
+.app-header { background:#0f172a; color:#fff; padding:12px 16px; font-size:18px; }
+.app-main { padding:20px; display:flex; justify-content:center; }
+.wizard { display:flex; gap:16px; width:100%; max-width:1100px; }
+.wizard-main { flex:1; background:#fff; padding:16px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.08) }
+.chat { width:320px; background:#f8fafc; padding:12px; border-radius:8px; }
+.chat-history { max-height:400px; overflow:auto; margin-bottom:12px; }
+.chat-input input { width:100%; padding:8px; margin-bottom:8px; }
